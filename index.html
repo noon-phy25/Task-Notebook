@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}قائمة المهام{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4 g-3">
+    <div class="col-4">
+        <div class="stat-card">
+            <div class="stat-number">{{ total }}</div>
+            <div class="stat-label">إجمالي المهام</div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="stat-card stat-pending">
+            <div class="stat-number">{{ total - done_count }}</div>
+            <div class="stat-label">قيد التنفيذ</div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="stat-card stat-done">
+            <div class="stat-number">{{ done_count }}</div>
+            <div class="stat-label">مكتملة</div>
+        </div>
+    </div>
+</div>
+
+<div class="btn-group mb-4" role="group">
+    <a href="{{ url_for('index', status='all') }}" class="btn btn-outline-primary {{ 'active' if status_filter == 'all' }}">الكل</a>
+    <a href="{{ url_for('index', status='active') }}" class="btn btn-outline-primary {{ 'active' if status_filter == 'active' }}">قيد التنفيذ</a>
+    <a href="{{ url_for('index', status='done') }}" class="btn btn-outline-primary {{ 'active' if status_filter == 'done' }}">مكتملة</a>
+</div>
+
+{% if tasks %}
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-card {{ 'task-done' if task['is_done'] }} priority-{{ task['priority'] }}">
+            <div class="d-flex align-items-start justify-content-between">
+                <div class="d-flex align-items-start gap-3 flex-grow-1">
+                    <form method="POST" action="{{ url_for('toggle_task', task_id=task['id'], status=status_filter) }}">
+                        <button type="submit" class="check-btn" title="تحديد كمنجزة">
+                            {% if task['is_done'] %}✅{% else %}⬜{% endif %}
+                        </button>
+                    </form>
+                    <div class="flex-grow-1">
+                        <div class="task-title">{{ task['title'] }}</div>
+                        {% if task['description'] %}
+                            <div class="task-desc">{{ task['description'] }}</div>
+                        {% endif %}
+                        <div class="task-meta">
+                            <span class="badge priority-badge-{{ task['priority'] }}">{{ task['priority'] }}</span>
+                            {% if task['due_date'] %}
+                            <span class="badge bg-secondary ms-2">
+                                📅 {{ task['due_date'] }} 
+                                {% if task['due_time'] %}⏰ {{ task['due_time'] }}{% endif %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <a href="{{ url_for('edit_task', task_id=task['id']) }}" class="btn btn-sm btn-outline-secondary">✏️</a>
+                    <form method="POST" action="{{ url_for('delete_task', task_id=task['id'], status=status_filter) }}" class="d-inline" onsubmit="return confirm('متأكد تبي تحذف هذي المهمة؟');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state text-center py-5">
+        <div style="font-size: 3rem;">📝</div>
+        <p class="text-muted mt-2">ما فيه مهام هنا حالياً. ابدأ بإضافة مهمة جديدة!</p>
+        <a href="{{ url_for('add_task') }}" class="btn btn-primary">+ إضافة مهمة</a>
+    </div>
+{% endif %}
+
+{% endblock %}

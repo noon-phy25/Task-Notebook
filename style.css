@@ -1,0 +1,143 @@
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+
+.app-navbar {
+    background: linear-gradient(135deg, #8b46e5, #3b82f6);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.app-navbar .navbar-brand, 
+.app-navbar .btn {
+    color: #fff !important;
+}
+
+
+.stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    text-align: center;
+    border-right: 5px solid #3b82f6;
+}
+
+.stat-card.stat-pending {
+    border-right-color: #f59e0b;
+}
+
+.stat-card.stat-done {
+    border-right-color: #10b981;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #1f2937;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.task-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-right: 5px solid #cbd5e1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.app-navbar .btn-light {
+    background-color: #ff6b6b; 
+    color: #ffffff !important; 
+    border: none;
+}
+
+
+.task-card.priority-عالية {
+    border-right-color: #ef4444;
+}
+
+.task-card.priority-متوسطة {
+    border-right-color: #f59e0b;
+}
+
+.task-card.priority-منخفضة {
+    border-right-color: #10b981;
+}
+
+/* المهمة المكتملة */
+.task-card.task-done {
+    background-color: #f1f5f9;
+    opacity: 0.75;
+}
+
+.task-card.task-done .task-title {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.task-desc {
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-top: 5px;
+}
+
+.task-meta {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+
+.check-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+
+.form-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+
+.empty-state {
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
