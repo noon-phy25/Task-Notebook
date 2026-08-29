@@ -1,5 +1,6 @@
 <img width="1376" height="768" alt="task" src="https://github.com/user-attachments/assets/bfc8bbe0-3119-4ff1-9b6e-749fe4eee428" />
-# 📓 Task Notebook
+
+## 📓 Task Notebook
 
 <p align="center">
   <img src="YOUR_BANNER_IMAGE_URL_HERE.png" alt="Task Notebook Banner" width="800">
