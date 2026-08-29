@@ -1,11 +1,5 @@
 <img width="1376" height="768" alt="task" src="https://github.com/user-attachments/assets/bfc8bbe0-3119-4ff1-9b6e-749fe4eee428" />
 
-## 📓 Task Notebook
-
-<p align="center">
-  <img src="YOUR_BANNER_IMAGE_URL_HERE.png" alt="Task Notebook Banner" width="800">
-</p>
-
 <p align="center">
     <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.x-blue.svg" alt="Python"></a>
     <a href="https://flask.palletsprojects.com/"><img src="https://img.shields.io/badge/Flask-3.x-green.svg" alt="Flask"></a>
@@ -13,6 +7,7 @@
     <img src="https://img.shields.io/badge/Language-Arabic-red.svg" alt="Arabic Support">
 </p>
 
+## 📓 Task Notebook
 Task Notebook is a simple yet powerful web-based task management application (To-Do List) built with Python using the Flask framework. It allows you to efficiently organize your daily tasks with support for priorities, due dates, and times.
 
 The user interface is designed to be clean, fast, and user-friendly, with full Right-to-Left (RTL) support for the Arabic language.
